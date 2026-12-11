@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#5B4BDB">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Math Quest">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<title>Math Quest — Primary 5</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F4F2FF;font-family:'Baloo 2',system-ui,sans-serif;color:#1E1B4B;min-height:100vh}
+button{font-family:inherit;cursor:pointer;color:#1E1B4B}
+header{height:72px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;background:#fff;border-bottom:2px solid #E2DEFA;gap:12px}
+.brand{display:flex;align-items:center;gap:12px}
+.brand b{font-size:26px;font-weight:800}
+.logo{width:42px;height:42px;border-radius:12px;background:#5B4BDB;color:#fff;display:grid;place-items:center;font-weight:800;font-size:24px;line-height:1}
+.muted{color:#585483;font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:32px}
+h1{margin:0;font-size:clamp(32px,5vw,50px);line-height:1.05;font-weight:800}
+.sub{margin:6px 0 0;font-size:19px;color:#585483;font-weight:600}
+.units{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px;margin:28px 0}
+.card{border:2px solid #E2DEFA;background:#fff;border-radius:24px;padding:0;overflow:hidden;text-align:left;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(60,40,160,.12)}
+.band{height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;color:#fff}
+.band .sym{font-size:44px;font-weight:800;line-height:1}
+.band .t{background:rgba(255,255,255,.25);border-radius:99px;padding:4px 12px;font-weight:800;font-size:15px}
+.cbody{padding:16px 20px 20px;display:flex;flex-direction:column;gap:4px;flex:1}
+.ctitle{font-size:22px;font-weight:800;line-height:1.15}
+.cdesc{font-size:15px;color:#585483;font-weight:600;line-height:1.3}
+.top{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.pill{border:2px solid #E2DEFA;background:#fff;border-radius:99px;padding:8px 18px;font-size:18px;font-weight:800}
+.dots{display:flex;gap:7px;flex-wrap:wrap;justify-content:center}
+.dot{width:14px;height:14px;border-radius:50%;background:#E2DEFA}
+.dot.done{background:#22B07D}.dot.cur{background:#5B4BDB;transform:scale(1.25)}
+.score{font-size:22px;font-weight:800;background:#FFF4D6;border-radius:99px;padding:6px 16px;white-space:nowrap}
+.qcard{background:#fff;border:2px solid #E2DEFA;border-radius:28px;padding:28px 32px;display:flex;flex-direction:column;gap:20px}
+.tag{align-self:flex-start;border-radius:99px;padding:3px 14px;font-weight:800;font-size:15px;color:#fff}
+.qt{font-size:26px;font-weight:700;line-height:1.3;margin:0}
+.big{font-size:clamp(34px,6vw,58px);font-weight:800;text-align:center;background:#F4F2FF;border-radius:20px;padding:18px 12px;line-height:1.2;letter-spacing:.5px;word-break:break-word}
+.big .hl{color:#E5484D;text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:6px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.opts.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.opt{min-height:74px;border:3px solid #E2DEFA;background:#fff;border-radius:18px;font-size:26px;font-weight:800;padding:8px 12px;transition:transform .1s;line-height:1.2}
+.opt:hover:not(:disabled){border-color:#5B4BDB;transform:translateY(-2px)}
+.opt.right{background:#DDF7EC;border-color:#22B07D}
+.opt.wrong{background:#FFE4E4;border-color:#E5484D;animation:shake .35s}
+.opt:disabled{cursor:default}
+.feedback{min-height:64px;display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.msg{font-size:26px;font-weight:800}
+.msg.ok{color:#16895F}.msg.no{color:#C93338}
+.hint{background:#FFF8E5;border:2px dashed #F2C14E;border-radius:16px;padding:12px 16px;font-size:19px;font-weight:600;line-height:1.4}
+.hint b{font-weight:800}
+.go{border:0;background:#5B4BDB;color:#fff;border-radius:99px;font-size:22px;font-weight:800;padding:12px 34px;min-height:56px}
+.go:hover{background:#4A3BC4}
+.end{text-align:center;padding:40px 0}
+.end h1{font-size:54px}
+.stars{font-size:64px;letter-spacing:6px;margin:14px 0}
+.endbtns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:26px}
+.ghost{border:2px solid #E2DEFA;background:#fff;border-radius:99px;font-size:22px;font-weight:800;padding:12px 30px;min-height:56px}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.pop{animation:pop .3s ease-out}
+button{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none}
+@media (max-width:720px){
+ header{height:56px;padding:0 16px} .brand b{font-size:20px} .logo{width:34px;height:34px;font-size:20px;border-radius:10px} header>.muted{font-size:13px}
+ main{padding:14px 14px 24px} h1{font-size:28px} .sub{font-size:15px}
+ .units{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+ .band{height:62px;padding:0 12px} .band .sym{font-size:30px} .band .t{font-size:12px;padding:3px 8px}
+ .cbody{padding:10px 12px 12px} .ctitle{font-size:17px} .cdesc{font-size:12.5px}
+ .top{margin-bottom:12px;gap:8px} .pill{padding:6px 12px;font-size:15px} .dots{gap:4px} .dot{width:10px;height:10px} .score{font-size:17px;padding:4px 12px}
+ .qcard{padding:18px 16px;gap:14px;border-radius:22px} .qt{font-size:20px} .big{padding:14px 8px;border-radius:16px}
+ .opts{gap:10px} .opt{min-height:60px;font-size:21px;border-radius:14px}
+ .msg{font-size:21px} .hint{font-size:16px;padding:10px 12px} .go{font-size:19px;padding:10px 24px;min-height:50px}
+ .end h1{font-size:38px} .stars{font-size:50px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><div class="logo">÷</div><b>Math Quest</b></div>
+  <div class="muted">Primary 5 · First Term</div>
+</header>
+<main id="app"></main>
+<script>
+// ---------- helpers ----------
+function R(a,b){return a+Math.floor(Math.random()*(b-a+1))}
+function one(a){return a[R(0,a.length-1)]}
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=R(0,i),t=a[i];a[i]=a[j];a[j]=t}return a}
+function fx(v){return +(+v).toFixed(8)}
+function F(v){v=fx(v);var neg=v<0;v=Math.abs(v);var s=String(v);if(s.indexOf('e')>=0)s=v.toFixed(8).replace(/\.?0+$/,'');var p=s.split('.');p[0]=p[0].replace(/\B(?=(\d{3})+(?!\d))/g,',');return(neg?'−':'')+p.join('.')}
+function dec(lo,hi,dp){var m=Math.pow(10,dp),v;do{v=R(lo*m,hi*m)}while(dp>0&&v%10===0);return v/m}
+function dpOf(v){var s=String(fx(v));return s.indexOf('.')<0?0:s.split('.')[1].length}
+function gcd(a,b){while(b){var t=b;b=a%b;a=t}return a}
+function lcm(a,b){return a/gcd(a,b)*b}
+function factors(n){var f=[];for(var i=1;i<=n;i++)if(n%i===0)f.push(i);return f}
+function MC(t,big,ans,cands,hint,extra){
+  var a=typeof ans==='number'?F(ans):ans,seen={},o=[a];seen[a]=1;
+  function add(c){var s=typeof c==='number'?F(c):c;if(typeof c==='number'&&(!isFinite(c)||c<0))return;if(!seen[s]&&o.length<4){seen[s]=1;o.push(s)}}
+  cands.forEach(add);
+  if(typeof ans==='number'){var st=Math.pow(10,-dpOf(ans)),k=1;while(o.length<4&&k<40){add(fx(ans+st*k));add(fx(ans-st*k));k++}}
+  var q={t:t,big:big,a:a,opts:shuffle(o),hint:hint};
+  if(extra)for(var x in extra)q[x]=extra[x];
+  return q;
+}
+var PLACE={1:'tens',0:'ones','-1':'tenths','-2':'hundredths','-3':'thousandths'};
+function fmtExpr(s){return s.replace(/\*/g,' × ').replace(/\//g,' ÷ ').replace(/-/g,' − ').replace(/\+/g,' + ').replace(/\s+/g,' ').trim()}
+
+// ---------- Unit 1: Decimals ----------
+var U1=[
+function placeValue(){
+  var ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,5),twoInt=Math.random()<.5;
+  var places=twoInt?[1,0,-1,-2,-3]:[0,-1,-2,-3];ds=ds.slice(0,places.length);
+  var k=R(0,places.length-1),d=ds[k],p=places[k],html='';
+  places.forEach(function(pl,i){if(pl===-1)html+='.';html+=i===k?'<span class="hl">'+ds[i]+'</span>':ds[i]});
+  var val=fx(d*Math.pow(10,p));
+  return MC('What is the value of the underlined digit?',html,val,[fx(d*10),d,fx(d/10),fx(d/100),fx(d/1000),d*100],
+    'The digit <b>'+d+'</b> is in the <b>'+PLACE[p]+'</b> place, so its value is <b>'+F(val)+'</b>.');
+},
+function pow10(){
+  var n=dec(1,99,R(1,3)),p=one([10,100,1000]),mul=Math.random()<.55,ans=mul?fx(n*p):fx(n/p),z=String(p).length-1;
+  return MC('Find the value:',F(n)+(mul?' × ':' ÷ ')+F(p),ans,[mul?fx(n*p/10):fx(n/p*10),mul?fx(n*p*10):fx(n/p/10),mul?fx(n/p):fx(n*p)],
+    (mul?'Multiplying':'Dividing')+' by '+F(p)+' moves every digit <b>'+z+' place'+(z>1?'s':'')+' to the '+(mul?'left':'right')+'</b>: '+F(n)+' → <b>'+F(ans)+'</b>.');
+},
+function digitChange(){
+  var n=dec(10,99,2),s=String(n).replace('.',''),d=s[R(0,s.length-1)],p=one([10,100]),mul=Math.random()<.5;
+  var ans=p+' times '+(mul?'greater':'smaller');
+  return MC('What happens to the value of the digit '+d+' if '+F(n)+' is '+(mul?'multiplied':'divided')+' by '+p+'?',F(n)+(mul?' × ':' ÷ ')+p,ans,
+    [p+' times '+(mul?'smaller':'greater'),(p===10?100:10)+' times '+(mul?'greater':'smaller'),(p===10?100:10)+' times '+(mul?'smaller':'greater')],
+    (mul?'Multiplying':'Dividing')+' by '+p+' makes the value of every digit <b>'+ans+'</b>.',{wide:1});
+},
+function standardForm(){
+  var a=R(1,9),b=R(1,9),c=R(1,9),d=R(1,9),ans=fx(a+b/10+c/100+d/1000);
+  if(Math.random()<.5)
+    return MC('Write in standard form:',a+' + 0.'+b+' + 0.0'+c+' + 0.00'+d,ans,[fx(a+c/10+b/100+d/1000),fx(a+d/10+c/100+b/1000),fx(a+b/10+d/100+c/1000),fx(a*10+b+c/10+d/100)],
+      'Ones = '+a+', tenths = '+b+', hundredths = '+c+', thousandths = '+d+' → <b>'+F(ans)+'</b>.');
+  var t=R(1,9),o=R(0,9),x=R(1,9),y=R(1,9);ans=fx(t*10+o+x/10+y/100);
+  return MC('Write in standard form:','('+t+' × 10) + ('+o+' × 1) + ('+x+' × 0.1) + ('+y+' × 0.01)',ans,[fx(t+o/10+x/100+y/1000),fx(t*10+o+y/10+x/100),fx(t*100+o*10+x+y/10),fx(o*10+t+x/10+y/100)],
+    t+' tens, '+o+' ones, '+x+' tenths and '+y+' hundredths make <b>'+F(ans)+'</b>.',{smallBig:1});
+},
+function decompose(){
+  var a=R(1,9),b=R(1,9),c=R(0,9),d=R(1,9),e=R(1,9),n=fx(a*10+b+c/10+d/100+e/1000);
+  function ex(arr){return arr.filter(function(x){return x!==0}).map(F).join(' + ')}
+  var ans=ex([a*10,b,fx(c/10),fx(d/100),fx(e/1000)]);
+  return MC('Which is the expanded form of this number?',F(n),ans,[ex([a*10,b,fx(c/100),fx(d/10),fx(e/1000)]),ex([a,b,fx(c/10),fx(d/100),fx(e/1000)]),ex([a*10,b,fx(c/10),fx(d/1000),fx(e/100)]),ex([a*100,b*10,c,fx(d/10),fx(e/100)])],
+    'Split by place value: <b>'+ans+'</b>.',{wide:1});
+},
+function compare(){
+  var i=R(1,9),ds=shuffle([1,2,3,4,5,6,7,8,9]).slice(0,3),a=fx(i+ds[0]/10+ds[1]/100+ds[2]/1000),b,r=Math.random();
+  if(r<.15){b=a;var A=F(a)+'0',B=F(b);return MC('Choose the correct sign:',A+' ○ '+B,'=',['>','<'],'A zero at the end does not change the value: '+A+' = '+B+'.',{three:1})}
+  b=r<.6?fx(i+ds[1]/10+ds[0]/100+ds[2]/1000):fx(i+ds[0]/10+ds[2]/100+ds[1]/1000);
+  var s=a>b?'>':'<';
+  return MC('Choose the correct sign:',F(a)+' ○ '+F(b),s,['>','<','='],'Compare digit by digit from the left: <b>'+F(a)+' '+s+' '+F(b)+'</b>.',{three:1});
+},
+function extreme(){
+  var i=R(1,9),g=Math.random()<.5,set={},ns=[];
+  while(ns.length<4){var v=fx(i+one([R(1,9)/10,R(1,99)/100,R(1,999)/1000]));if(!set[v]){set[v]=1;ns.push(v)}}
+  var ans=g?Math.max.apply(null,ns):Math.min.apply(null,ns);
+  return MC('Which is the '+(g?'greatest':'smallest')+' number?','<span style="font-size:.7em">'+ns.map(F).join(' , ')+'</span>',ans,ns,
+    'Line up the decimal points and compare tenths, then hundredths: the '+(g?'greatest':'smallest')+' is <b>'+F(ans)+'</b>.');
+},
+function round(){
+  var N=R(1000,99999);if(N%10===0)N++;var n=N/1000,lvl=R(0,2),step=[1000,100,10][lvl],name=['the nearest whole number','the nearest tenth','the nearest hundredth'][lvl];
+  var ans=Math.floor((N+step/2)/step)*step/1000,down=Math.floor(N/step)*step/1000,up=down+step/1000;
+  var other=[1000,100,10].filter(function(s){return s!==step}).map(function(s){return Math.floor((N+s/2)/s)*s/1000});
+  var nextDigit=Math.floor(N/(step/10))%10;
+  return MC('Round to '+name+':',F(n),ans,[fx(ans===down?up:down)].concat(other),
+    'Look at the digit to the right ('+nextDigit+'). It is '+(nextDigit>=5?'5 or more, so round <b>up</b>':'less than 5, so round <b>down</b>')+': <b>'+F(ans)+'</b>.');
+},
+function estimate(){
+  var front=Math.random()<.5,sub=Math.random()<.5,a=dec(2,90,R(1,3)),b=dec(1,60,R(1,3));
+  if(sub&&b>a){var t=a;a=b;b=t}
+  function fd(n){var p=Math.pow(10,Math.floor(Math.log10(n)));return fx(Math.floor(n/p)*p)}
+  var ea=front?fd(a):Math.round(a),eb=front?fd(b):Math.round(b),ans=sub?fx(ea-eb):fx(ea+eb),exact=sub?fx(a-b):fx(a+b);
+  var oa=front?Math.round(a):fd(a),ob=front?Math.round(b):fd(b);
+  return MC('Estimate using '+(front?'the first digit from the left':'rounding to the nearest whole number')+':',F(a)+(sub?' − ':' + ')+F(b),ans,[sub?fx(oa-ob):fx(oa+ob),Math.round(exact),fx(ans+(front?10:1)),fx(ans-(front?10:1))],
+    F(a)+' → '+F(ea)+' and '+F(b)+' → '+F(eb)+', so '+F(ea)+(sub?' − ':' + ')+F(eb)+' = <b>'+F(ans)+'</b>.');
+},
+function addSub(){
+  var a=dec(2,9,3),b=dec(1,9,3);if(b>a){var t=a;a=b;b=t}
+  if(Math.random()<.5){var ans=fx(a-b);return MC('Find the result:',F(a)+' − '+F(b),ans,[fx(ans+.1),fx(ans-.01),fx(ans+.01),fx(a+b)],'Line up the decimal points and subtract each place: <b>'+F(ans)+'</b>.')}
+  var t1=one([
+    'Sammy bought two silver rings. One has a mass of '+F(a)+' g and the other '+F(b)+' g. What is their total mass in grams?',
+    'Hossam bought a tilapia fish of '+F(a)+' kg and a mullet fish of '+F(b)+' kg. How many kilograms of fish did he buy?',
+    'Salem bought cheese for '+F(a)+' pounds and jam for '+F(b)+' pounds. How much did he pay in total?']);
+  var sum=fx(a+b);
+  return MC(t1,F(a)+' + '+F(b),sum,[fx(sum+.1),fx(sum-.01),fx(sum+1),fx(a-b)],'Add the two amounts, lining up the decimal points: <b>'+F(sum)+'</b>.');
+},
+function unitForm(){
+  var h=R(20,90),t=R(11,99);while(h*10<=t)h++;var ans=h*10-t;
+  return MC('Find the result in thousandths:',h+' hundredths − '+t+' thousandths',ans+' thousandths',[(h-t>0?h-t:h+t)+' thousandths',(h*10+t)+' thousandths',(h*100-t)+' thousandths',(ans+10)+' thousandths'],
+    h+' hundredths = '+(h*10)+' thousandths, and '+(h*10)+' − '+t+' = <b>'+ans+' thousandths</b>.',{wide:1,smallBig:1});
+}];
+
+// ---------- Unit 2: Equations, factors, multiples ----------
+var U2=[
+function solve(){
+  var v=one(['m','x','y','z','n']),k=R(0,2),a=dec(1,40,R(1,2)),b=dec(1,40,R(1,2)),ans,eq,why;
+  if(k===0){var s=fx(a+b);eq=v+' + '+F(a)+' = '+F(s);ans=b;why=v+' = '+F(s)+' − '+F(a)}
+  else if(k===1){if(b>a){var t=a;a=b;b=t}var big=fx(a+b);eq=F(big)+' − '+v+' = '+F(b);ans=a;why=v+' = '+F(big)+' − '+F(b)}
+  else{eq=v+' − '+F(a)+' = '+F(b);ans=fx(a+b);why=v+' = '+F(b)+' + '+F(a)}
+  var wrong=k===2?fx(b-a):k===0?fx(a+fx(a+b)):fx(a+2*b);
+  return MC('Find the value of '+v+':',eq,ans,[Math.abs(wrong),fx(ans+1),fx(ans+.1),fx(Math.abs(ans-1))],'Use the opposite operation: '+why+' = <b>'+F(ans)+'</b>.');
+},
+function variable(){
+  var v=one(['n','x','y','k','m']),a=R(2,9),b=R(2,9),c=R(10,30);if(a===b)b=a===9?2:a+1;
+  return MC('Which one is the variable in this equation?',v+' − '+a+' + '+b+' = '+c,v,[String(a),String(b),String(c)],'A variable is a <b>letter</b> that stands for an unknown number: <b>'+v+'</b>.',{three:0});
+},
+function equation(){
+  var M=one(['M','n','x','y']),s=R(0,4),a=R(3,12),b=R(5,20),T,ans,w;
+  if(s===0){T='You had '+M+' apples. You ate '+a+' of them and '+b+' remain.';ans=M+' − '+a+' = '+b;w=[a+' − '+M+' = '+b,M+' + '+a+' = '+b,M+' × '+a+' = '+b]}
+  else if(s===1){var c=a*R(2,9);T='A pencil costs '+M+' pounds. '+a+' pencils cost '+c+' pounds.';ans=a+' × '+M+' = '+c;w=[M+' + '+a+' = '+c,M+' − '+a+' = '+c,c+' × '+M+' = '+a]}
+  else if(s===2){var tot=R(150,400),one1=R(40,140);T='The sum of two numbers is '+tot+'. One of them is '+one1+'.';ans=M+' + '+one1+' = '+tot;w=[M+' − '+one1+' = '+tot,M+' × '+one1+' = '+tot,one1+' − '+M+' = '+tot]}
+  else if(s===3){var d=dec(1,9,1);T=F(d)+' is subtracted from a number '+M+' and the result is '+b+'.';ans=M+' − '+F(d)+' = '+b;w=[F(d)+' − '+M+' = '+b,M+' + '+F(d)+' = '+b,M+' × '+F(d)+' = '+b]}
+  else{T='You have '+a+' notebooks. You bought '+M+' more and now have '+(a+b)+'.';ans=a+' + '+M+' = '+(a+b);w=[M+' − '+a+' = '+(a+b),a+' × '+M+' = '+(a+b),M+' − '+(a+b)+' = '+a]}
+  return MC(T+' Which equation matches?','',ans,w,'Turn the words into math: <b>'+ans+'</b>.',{wide:1,noBig:1});
+},
+function gcf(){
+  var g=R(2,12),p=shuffle([[1,2],[2,3],[3,4],[2,5],[3,5],[4,5],[1,3],[1,4],[3,7],[2,7]])[0];if(Math.random()<.5)p=[p[1],p[0]];
+  var x=g*p[0],y=g*p[1];while(x>60||y>60){g--;x=g*p[0];y=g*p[1]}
+  var lowers=factors(g).filter(function(f){return f<g});
+  return MC('Find the Greatest Common Factor (GCF):','GCF ('+x+' , '+y+')',g,[lowers[lowers.length-1]||1,Math.min(x,y),lcm(x,y),Math.abs(x-y),1],
+    'Factors of '+x+': '+factors(x).join(', ')+'<br>Factors of '+y+': '+factors(y).join(', ')+'<br>The greatest one in both lists is <b>'+g+'</b>.');
+},
+function lcmQ(){
+  var pr=one([[2,3],[3,4],[4,6],[5,6],[3,5],[3,8],[6,8],[4,10],[6,9],[5,10],[2,7],[8,12],[4,5],[6,10]]),a=pr[0],b=pr[1],L=lcm(a,b),mm=[];
+  for(var i=1;a*i<=L;i++)mm.push(a*i);
+  return MC('Find the Least Common Multiple (LCM):','LCM ('+a+' , '+b+')',L,[a*b,gcd(a,b),Math.max(a,b),L*2,a+b],
+    'Multiples of '+a+': '+mm.join(', ')+'…<br>The first one that '+b+' also divides is <b>'+L+'</b>.');
+},
+function multiple(){
+  var n=R(3,9),fac=Math.random()<.5;
+  if(fac){var big=n*R(3,8),f=factors(big).filter(function(x){return x>1&&x<big}),ans=one(f),w=[];for(var k=2;k<big&&w.length<6;k++)if(big%k)w.push(k);
+    return MC('Which number is a factor of '+big+'?','',ans,shuffle(w),big+' ÷ '+ans+' = '+(big/ans)+' with no remainder, so <b>'+ans+'</b> is a factor.',{noBig:1})}
+  var ans2=n*R(3,9),ws=[ans2+1,ans2-1,ans2+2,ans2+n-1].filter(function(x){return x%n});
+  return MC('Which number is a multiple of '+n+'?','',ans2,ws,n+' × '+(ans2/n)+' = <b>'+ans2+'</b>.',{noBig:1});
+},
+function story(){
+  var r=Math.random();
+  if(r<.4){var pr=one([[3,4],[2,3],[3,5],[4,6],[2,5],[4,5]]),L=lcm(pr[0],pr[1]);
+    return MC('Ahmad trains every '+pr[0]+' days and Osama trains every '+pr[1]+' days. They trained together today. After how many days will they train together again?','',L,[pr[0]*pr[1],pr[0]+pr[1],Math.max(pr[0],pr[1]),gcd(pr[0],pr[1])],'This needs the <b>LCM</b> of '+pr[0]+' and '+pr[1]+': <b>'+L+' days</b>.',{noBig:1})}
+  if(r<.75){var g=R(4,12),p=one([[3,4],[2,3],[4,5],[3,5]]),x=g*p[0],y=g*p[1];
+    return MC('There are '+x+' pens and '+y+' erasers. They are put into identical gift boxes with nothing left over. What is the greatest number of boxes?','',g,[lcm(x,y),Math.abs(x-y),x+y,g/2>1&&g%2===0?g/2:g+2],'This needs the <b>GCF</b> of '+x+' and '+y+': <b>'+g+' boxes</b>.',{noBig:1})}
+  var useL=Math.random()<.5;
+  return MC(useL?'Two buses leave the station every 6 and 8 minutes. To find when they leave together again, what do you use?':'You want to cut ribbons of 12 m and 18 m into equal pieces as long as possible. What do you use?','',useL?'LCM':'GCF',[useL?'GCF':'LCM'],
+    useL?'"Together again" means a common <b>multiple</b> → <b>LCM</b>.':'"Equal pieces, as long as possible" means a common <b>factor</b> → <b>GCF</b>.',{noBig:1,two:1});
+},
+function mult2(){
+  var a=Math.random()<.5?R(12,99):R(102,450),b=R(12,89);if(b%10===0)b++;var ans=a*b,t=Math.floor(b/10),o=b%10;
+  return MC('Find the product:',F(a)+' × '+b,ans,[a*t+a*o,ans+a,ans-a,ans+10*t,ans-100],
+    F(a)+' × '+o+' = '+F(a*o)+'<br>'+F(a)+' × '+(t*10)+' = '+F(a*t*10)+'<br>'+F(a*o)+' + '+F(a*t*10)+' = <b>'+F(ans)+'</b>.');
+}];
+
+// ---------- Division ----------
+var U3=[
+function divide(){
+  var q=R(102,329),d=R(12,38),rem=Math.random()<.3?R(1,d-1):0,n=q*d+rem;
+  var ans=rem?q+' R '+rem:q;
+  var w=rem?[(q+1)+' R '+rem,(q-1)+' R '+rem,q+' R '+(rem===d-1?rem-1:rem+1),(q+10)+' R '+rem]:[q+1,q-1,q+10,q-10];
+  return MC('Find the quotient:',F(n)+' ÷ '+d,ans,w,'Check with multiplication: '+d+' × '+q+(rem?' + '+rem:'')+' = <b>'+F(n)+'</b>.');
+},
+function check(){
+  var q=R(105,320),d=R(12,32),n=q*d,said=Math.random()<.5?q:q+one([-10,10,-1,1,100]);
+  var right=said===q,who=one(['Khalid','Ahmed','Mona','Sara']);
+  return MC(who+' says that '+F(n)+' ÷ '+d+' = '+said+' with a remainder of 0. Is '+who+' right?','',right?'Yes, correct':'No, wrong',[right?'No, wrong':'Yes, correct'],
+    'Check: '+d+' × '+said+' = '+F(d*said)+(right?' ✓':' — that is not '+F(n)+'. The right answer is <b>'+q+'</b>')+'.',{noBig:1,two:1});
+},
+function divStory(){
+  var s=R(0,2),d,q,n,T,ans,why;
+  if(s===0){d=R(30,48);q=R(40,56);n=d*q;T='A school has '+F(n)+' students. They are divided equally into '+d+' groups. How many students are in each group?';ans=q;why=F(n)+' ÷ '+d+' = <b>'+q+'</b>'}
+  else if(s===1){d=one([8,10,12,16,20,24,25]);q=R(40,120);n=d*q;T='A company makes '+F(n)+' candy pieces and packs '+d+' pieces in each box. How many boxes does it fill?';ans=q;why=F(n)+' ÷ '+d+' = <b>'+q+'</b>'}
+  else{d=R(15,30);q=R(40,90);var spent=R(2,9)*25,tot=d*q+spent;T='A teacher collected '+F(tot)+' pounds. She spent '+spent+' pounds on a gift and shared the rest equally among '+d+' students. How much did each student get?';ans=q;why='('+F(tot)+' − '+spent+') ÷ '+d+' = '+F(tot-spent)+' ÷ '+d+' = <b>'+q+'</b>'}
+  return MC(T,'',ans,[ans+1,ans-1,ans+10,ans*10],why+'.',{noBig:1});
+}];
+
+// ---------- Decimals & measurement ----------
+var U4=[
+function mulWhole(){
+  var a=dec(0.2,9.9,R(1,2)),w=R(2,9),ans=fx(a*w);
+  return MC('Find the product:',F(a)+' × '+w,ans,[fx(ans*10),fx(ans/10),fx(a+w),fx(ans+w/10)],
+    'Multiply without the decimal point, then put back '+dpOf(a)+' decimal place'+(dpOf(a)>1?'s':'')+': <b>'+F(ans)+'</b>.');
+},
+function mulDec(){
+  var a=dec(0.2,9.9,1),b=dec(0.2,4.9,1),ans=fx(a*b),pl=dpOf(a)+dpOf(b);
+  return MC('Find the product:',F(a)+' × '+F(b),ans,[fx(ans*10),fx(ans/10),fx(a+b),fx(ans*100)],
+    F(a*10)+' × '+F(b*10)+' = '+F(a*b*100)+'. The factors have '+pl+' decimal places in total, so the answer is <b>'+F(ans)+'</b>.');
+},
+function metric(){
+  var c=one([['mL','L',1000],['g','kg',1000],['cm','m',100],['mm','m',1000],['mm','cm',10],['m','km',1000]]),small=c[0],big=c[1],k=c[2],toBig=Math.random()<.5,v,ans;
+  if(toBig){v=R(5,9999);if(k===10)v=R(5,999);ans=fx(v/k)}else{v=dec(0.1,30,R(1,2));ans=fx(v*k)}
+  var q=toBig?F(v)+' '+small+' = ___ '+big:F(v)+' '+big+' = ___ '+small;
+  var others=[10,100,1000,10000].filter(function(x){return x!==k}).map(function(x){return toBig?fx(v/x):fx(v*x)});
+  return MC('Convert:',q,ans,others,'1 '+big+' = '+F(k)+' '+small+', so '+(toBig?'divide':'multiply')+' by '+F(k)+': <b>'+F(ans)+' '+(toBig?big:small)+'</b>.',{smallBig:1});
+},
+function pow10b(){
+  var n=dec(1,999,R(1,2)),r=R(0,2);
+  if(r===2){var p=one([10,100,1000]),res=fx(n/p);
+    return MC('Fill in the blank:',F(n)+' ÷ ___ = '+F(res),p,[10,100,1000,0.1].filter(function(x){return x!==p}),'The decimal point moved '+(String(p).length-1)+' place'+(p>10?'s':'')+' to the left, so we divided by <b>'+F(p)+'</b>.',{smallBig:1})}
+  var m=one([0.1,0.01,0.001]),ans=fx(n*m),z=String(m).length-2;
+  return MC('Find the value:',F(n)+' × '+F(m),ans,[fx(n/m),fx(ans*10),fx(ans/10)],'Multiplying by '+F(m)+' is the same as dividing by '+F(1/m)+': move the point <b>'+z+' place'+(z>1?'s':'')+' left</b> → <b>'+F(ans)+'</b>.');
+},
+function divDec(){
+  var d=R(2,9),q=dec(1,30,2),n=fx(q*d);
+  if(Math.random()<.35){var who=one(['A car covers','A cyclist rides','A runner runs']);
+    return MC(who+' '+F(n)+' km in '+d+' days, the same distance each day. How many km per day?','',q,[fx(q*10),fx(q/10),fx(n-d),fx(q+1)],F(n)+' ÷ '+d+' = <b>'+F(q)+' km</b>.',{noBig:1})}
+  return MC('Find the quotient:',F(n)+' ÷ '+d,q,[fx(q*10),fx(q/10),fx(q+.1),fx(q-.01)],'Divide as whole numbers and keep the decimal point in the same place: <b>'+F(q)+'</b>.');
+},
+function measureStory(){
+  var s=R(0,2);
+  if(s===0){var h=R(160,190),d=dec(0.2,0.6,2),ans=h-Math.round(d*100),who=one(['Adel','Walid','Adam']);
+    return MC(who+' is '+h+' cm tall. His brother is '+F(d)+' m shorter. How tall is his brother in cm?','',ans,[fx(h-d),h-Math.round(d*10),h+Math.round(d*100),ans-10],F(d)+' m = '+Math.round(d*100)+' cm, and '+h+' − '+Math.round(d*100)+' = <b>'+ans+' cm</b>.',{noBig:1})}
+  if(s===1){var m=dec(5,12,2),cm=R(12,45)*10,left=fx(m-cm/100);
+    return MC('Shaima bought '+F(m)+' m of fabric and used '+cm+' cm. How many meters are left?','',left,[fx(m-cm/10),fx(m-cm/1000),fx(left+1),fx(m+cm/100)],cm+' cm = '+F(cm/100)+' m, and '+F(m)+' − '+F(cm/100)+' = <b>'+F(left)+' m</b>.',{noBig:1})}
+  var a=R(15,30)*10+R(0,1)*5,b=dec(0.2,0.6,2),tot=a+Math.round(b*1000);
+  return MC('Mona drank '+a+' mL of milk and Marwa drank '+F(b)+' L. How many mL did they drink together?','',tot,[fx(a+b),a+Math.round(b*100),a+Math.round(b*10),tot+100],F(b)+' L = '+Math.round(b*1000)+' mL, and '+a+' + '+Math.round(b*1000)+' = <b>'+tot+' mL</b>.',{noBig:1});
+}];
+
+// ---------- Order of operations & patterns ----------
+function evalTok(t){ // t: [n, op, n, op, n ...] with + - * /
+  var a=t.slice();
+  for(var i=1;i<a.length;i+=2)if(a[i]==='*'||a[i]==='/'){var v=a[i]==='*'?a[i-1]*a[i+1]:a[i-1]/a[i+1];a.splice(i-1,3,fx(v));i-=2}
+  var r=a[0];for(var j=1;j<a.length;j+=2)r=a[j]==='+'?r+a[j+1]:r-a[j+1];return fx(r)}
+function ltr(t){var r=t[0];for(var i=1;i<t.length;i+=2){var o=t[i],b=t[i+1];r=o==='+'?r+b:o==='-'?r-b:o==='*'?r*b:r/b}return fx(r)}
+function show(t){return t.map(function(x){return typeof x==='number'?F(x):{'+':' + ','-':' − ','*':' × ','/':' ÷ '}[x]}).join('')}
+var U5=[
+function order(){
+  var t,f=R(0,3),a=R(2,9),b=R(2,9),c=R(2,9),d=R(2,6);
+  if(f===0)t=[R(10,40),'+',a,'*',b];
+  else if(f===1)t=[a*b,'/',a,'*',c,'+',R(2,20)];
+  else if(f===2)t=[R(20,60),'-',c*d,'/',d,'+',a];
+  else t=[dec(1,20,1),'*',a,'+',b*d,'/',d];
+  var ans=evalTok(t),wrong=ltr(t);
+  return MC('Find the value:',show(t),ans,[wrong,fx(ans+a),fx(ans-b),fx(ans+10)],'Do × and ÷ first (from left to right), then + and −: <b>'+F(ans)+'</b>.');
+},
+function paren(){
+  var a=R(2,12),b=R(2,12),c=R(2,9),ans,big,w;
+  if(Math.random()<.5){ans=(a+b)*c;big='('+a+' + '+b+') × '+c;w=[a+b*c,a*c+b,a+b+c]}
+  else{var x=R(20,60),ans2;b=R(2,Math.min(9,x-2));ans=(x-b)*c;big='('+x+' − '+b+') × '+c;w=[x-b*c,x*c-b,x-b+c]}
+  return MC('Find the value:',big,ans,w,'Work inside the <b>parentheses</b> first, then multiply: <b>'+ans+'</b>.');
+},
+function firstStep(){
+  var ops=shuffle(['+','-','*','/']).slice(0,3),t=[];
+  ops.forEach(function(o,i){t.push(R(2,20));t.push(o)});t.push(R(2,9));
+  var first=null;for(var i=1;i<t.length;i+=2)if(t[i]==='*'||t[i]==='/'){first=t[i];break}
+  if(!first)first=t[1];
+  var N={'+':'Addition','-':'Subtraction','*':'Multiplication','/':'Division'};
+  return MC('Which operation do you do first?',show(t),N[first],['Addition','Subtraction','Multiplication','Division'],
+    'First × and ÷ from left to right, then + and −. So start with <b>'+N[first].toLowerCase()+'</b>.',{smallBig:1});
+},
+function scenario(){
+  var s=R(0,2),a=R(2,6),b=R(3,12),c=R(5,30),T,ans,w;
+  if(s===0){T='Ali bought '+a+' pens for '+b+' pounds each and a notebook for '+c+' pounds. Which expression shows the total cost?';ans=a+' × '+b+' + '+c;w=[a+' + '+b+' × '+c,'('+a+' + '+b+') × '+c,a+' × ('+b+' + '+c+')']}
+  else if(s===1){var m=a*b+R(10,40);T='Mona had '+m+' pounds. She bought '+a+' cakes for '+b+' pounds each. Which expression shows the money left?';ans=m+' − '+a+' × '+b;w=['('+m+' − '+a+') × '+b,m+' − '+a+' + '+b,a+' × '+b+' − '+m]}
+  else{T='Omar shares '+(a*b*2)+' sweets equally among '+a+' friends, then each friend eats 2. Which expression shows what each friend has left?';ans=(a*b*2)+' ÷ '+a+' − 2';w=[(a*b*2)+' ÷ ('+a+' − 2)',(a*b*2)+' − 2 ÷ '+a,a+' ÷ '+(a*b*2)+' − 2']}
+  return MC(T,'',ans,w,'The expression that matches the story is <b>'+ans+'</b>.',{noBig:1,wide:1});
+},
+function pattern(){
+  if(Math.random()<.6){var s=R(0,20),k=R(2,12),seq=[s,s+k,s+2*k,s+3*k],ans=s+4*k;
+    return MC('What comes next? (Rule: add '+k+')',seq.join(' , ')+' , ___',ans,[ans+k,ans-1,ans+1,s+3*k+1],seq[3]+' + '+k+' = <b>'+ans+'</b>.')}
+  var a=R(2,5),m=R(2,4),b=a*m,A=[0,a,2*a,3*a],B=[0,b,2*b,3*b];
+  return MC('Pattern A adds '+a+'. Pattern B adds '+b+'. Each term in B is how many times the term in A?','A: '+A.join(', ')+'<br>B: '+B.join(', '),m,[m+1,b-a,a,b],b+' ÷ '+a+' = '+m+', so each term in B is <b>'+m+' times</b> the term in A.',{smallBig:1});
+}];
+
+var UNITS=[
+  {id:1,tag:'Unit 1',title:'Decimals',desc:'Place value · compare · round · estimate · add & subtract',sym:'0.5',color:'#5B4BDB',gens:U1},
+  {id:2,tag:'Unit 2',title:'Equations, Factors & Multiples',desc:'Variables · GCF · LCM · multiply by 2 digits',sym:'x',color:'#0E9F8E',gens:U2},
+  {id:3,tag:'Division',title:'Dividing Whole Numbers',desc:'Area model · check with × · story problems',sym:'÷',color:'#E8590C',gens:U3},
+  {id:4,tag:'Decimals',title:'Decimals & Measurement',desc:'Multiply & divide decimals · metric units · powers of ten',sym:'kg',color:'#D6336C',gens:U4},
+  {id:5,tag:'Unit 6',title:'Order of Operations & Patterns',desc:'× ÷ before + − · parentheses · expressions · patterns',sym:'( )',color:'#1C7ED6',gens:U5},
+  {id:0,tag:'Mixed',title:'Big Review',desc:'Questions from every unit',sym:'★',color:'#F08C00',gens:null}
+];
+var PER_ROUND=10;
+
+// ---------- sounds ----------
+var AC=null;
+function tone(freqs,dur){try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime;freqs.forEach(function(f,i){var o=AC.createOscillator(),g=AC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*dur);g.gain.exponentialRampToValueAtTime(.18,t+i*dur+.02);g.gain.exponentialRampToValueAtTime(.0001,t+(i+1)*dur);o.connect(g);g.connect(AC.destination);o.start(t+i*dur);o.stop(t+(i+1)*dur+.05)})}catch(e){}}
+function good(){tone([660,880],.12)}function bad(){tone([220],.22)}
+
+// ---------- game ----------
+var st={screen:'start',unit:null,qs:[],i:0,tries:0,solved:false,score:0};
+function makeRound(u){
+  var gens=u.gens;
+  if(!gens){gens=[];UNITS.forEach(function(x){if(x.gens)gens=gens.concat(x.gens)})}
+  var order=[],qs=[];
+  while(order.length<PER_ROUND)order=order.concat(shuffle(gens));
+  order.slice(0,PER_ROUND).forEach(function(g){
+    var q=null,tries=0;while(!q&&tries<20){try{q=g();if(q.opts.length<2||q.opts.indexOf(q.a)<0)q=null}catch(e){q=null}tries++}
+    if(q){q.unit=u.gens?u:UNITS.filter(function(x){return x.gens&&x.gens.indexOf(g)>=0})[0];qs.push(q)}
+  });
+  return qs;
+}
+function begin(u){st={screen:'play',unit:u,qs:makeRound(u),i:0,tries:0,solved:false,score:0};render();window.scrollTo(0,0)}
+function pick(o,el){
+  var q=st.qs[st.i];if(st.solved)return;
+  if(o===q.a){st.solved=true;if(st.tries===0)st.score++;good()}else{st.tries++;el.classList.add('wrong');el.disabled=true;bad()}
+  renderFeedback();
+}
+function next(){if(st.i+1>=st.qs.length){st.screen='end';render();return}st.i++;st.tries=0;st.solved=false;render();window.scrollTo(0,0)}
+function esc(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+function render(){
+  var app=document.getElementById('app'),h='';
+  if(st.screen==='start'){
+    h+='<h1>Pick a unit and let\'s play!</h1><p class="sub">New questions every round · '+PER_ROUND+' questions · from the Primary 5 First Term book</p><div class="units">';
+    UNITS.forEach(function(u,i){h+='<button class="card" data-u="'+i+'"><div class="band" style="background:'+u.color+'"><span class="sym">'+u.sym+'</span><span class="t">'+u.tag+'</span></div><div class="cbody"><div class="ctitle">'+u.title+'</div><div class="cdesc">'+u.desc+'</div></div></button>'});
+    app.innerHTML=h+'</div>';
+    app.querySelectorAll('.card').forEach(function(b){b.onclick=function(){begin(UNITS[+b.dataset.u])}});
+    return;
+  }
+  if(st.screen==='end'){
+    var n=st.qs.length,s=st.score,ratio=s/n,stars=ratio>=.9?3:ratio>=.6?2:ratio>=.3?1:0;
+    h='<div class="end pop"><h1>'+(stars===3?'Amazing!':stars===2?'Great work!':stars===1?'Good try!':'Keep practicing!')+'</h1><div class="stars">'+'★★★'.slice(0,stars)+'<span style="color:#E2DEFA">'+'★★★'.slice(0,3-stars)+'</span></div><p class="sub" style="font-size:24px">You got <b>'+s+' of '+n+'</b> right on the first try.</p><div class="endbtns"><button class="go" id="again">Play again</button><button class="ghost" id="home">Choose a unit</button></div></div>';
+    app.innerHTML=h;document.getElementById('again').onclick=function(){begin(st.unit)};document.getElementById('home').onclick=function(){st.screen='start';render()};return;
+  }
+  var q=st.qs[st.i],u=q.unit||st.unit;
+  h+='<div class="top"><button class="pill" id="home">← Units</button><div class="dots">';
+  st.qs.forEach(function(_,k){h+='<span class="dot'+(k<st.i?' done':k===st.i?' cur':'')+'"></span>'});
+  h+='</div><div class="score">★ '+st.score+'</div></div>';
+  h+='<div class="qcard pop"><span class="tag" style="background:'+u.color+'">'+u.title+'</span><p class="qt">'+q.t+'</p>';
+  if(!q.noBig&&q.big)h+='<div class="big"'+(q.smallBig?' style="font-size:clamp(24px,4vw,38px)"':'')+'>'+q.big+'</div>';
+  var cls=q.opts.length===3?' three':'';if(q.wide)cls=' wide';
+  h+='<div class="opts'+cls+'"'+(q.wide?' style="grid-template-columns:1fr"':'')+'>';
+  q.opts.forEach(function(o){h+='<button class="opt" data-o="'+esc(o)+'"'+(q.wide?' style="font-size:22px;text-align:left;padding:12px 20px"':'')+'>'+esc(o)+'</button>'});
+  h+='</div><div id="fb"></div></div>';
+  app.innerHTML=h;
+  document.getElementById('home').onclick=function(){st.screen='start';render()};
+  app.querySelectorAll('.opt').forEach(function(b){b.onclick=function(){pick(b.dataset.o,b)}});
+}
+function renderFeedback(){
+  var q=st.qs[st.i],fb=document.getElementById('fb'),h='';
+  if(st.solved){
+    document.querySelectorAll('.opt').forEach(function(b){b.disabled=true;if(b.dataset.o===q.a)b.classList.add('right')});
+    h='<div class="feedback"><div class="msg ok">'+(st.tries===0?'Correct! ★':'Correct!')+'</div><button class="go" id="next">'+(st.i+1>=st.qs.length?'See score':'Next →')+'</button></div>';
+    if(st.tries>0)h='<div class="hint">'+q.hint+'</div>'+h;
+  }else{
+    h='<div class="feedback"><div class="msg no">Not quite. Try again!</div></div><div class="hint">💡 '+q.hint.replace(/<b>[^<]*<\/b>\.?$/,'…').replace(/: <b>[^<]*<\/b>/,'…')+'</div>';
+  }
+  fb.innerHTML=h;
+  var nb=document.getElementById('next');if(nb){nb.onclick=next;nb.focus()}
+}
+render();
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0&&document.querySelector('link[rel=manifest]')){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})}
+</script>
+</body>
+</html>
